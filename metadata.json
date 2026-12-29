@@ -1,0 +1,6 @@
+{
+  "name": "Gulf Resource Trading Co. L.L.C.",
+  "description": "Supplying quality laboratory equipment, industrial materials, chemicals, and engineering solutions across Saudi Arabia.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
