@@ -42,8 +42,25 @@ export function createCartItemId(category: string, name: string): string {
     .replace(/^-+|-+$/g, '');
 }
 
-export function sanitizeHttpUrl(url: string): string {
+const SAFE_LOCAL_IMAGE_RE = /^\/images\/[a-zA-Z0-9_./-]+$/;
+
+export function sanitizeHttpUrl(url: string, baseOrigin?: string): string {
   if (!url) return '';
+  if (SAFE_LOCAL_IMAGE_RE.test(url) && !url.includes('..')) {
+    if (baseOrigin) {
+      try {
+        const originUrl = new URL(baseOrigin);
+        const resolved = new URL(url, originUrl);
+        if (resolved.origin === originUrl.origin) {
+          return resolved.toString();
+        }
+        return '';
+      } catch {
+        return url;
+      }
+    }
+    return url;
+  }
   try {
     const parsed = new URL(url);
     if (parsed.protocol === 'https:' || parsed.protocol === 'http:') {

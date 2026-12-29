@@ -155,6 +155,7 @@ export async function POST(req: NextRequest) {
     );
   }
 
+  const requestOrigin = req.nextUrl.origin;
   const rawItems = Array.isArray(body.items) ? body.items.slice(0, 100) : [];
   const items: CartItem[] = [];
   for (const entry of rawItems) {
@@ -163,7 +164,7 @@ export async function POST(req: NextRequest) {
     const name = cleanString(obj.name, 160);
     const category = cleanString(obj.category, 120);
     const id = cleanString(obj.id, 200);
-    const image = sanitizeHttpUrl(cleanString(obj.image, 600));
+    const image = sanitizeHttpUrl(cleanString(obj.image, 600), requestOrigin);
     const subCategory = cleanString(obj.subCategory, 120);
     const qtyNum = Number(obj.quantity);
     if (!name || !category || !Number.isFinite(qtyNum) || qtyNum <= 0) continue;
